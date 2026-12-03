@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+int global = 100; // Extern variable - global, accessible in all functions
+
+void demo() {
+    auto int a = 10;      // auto - local, created every time, destroyed after function
+    static int s = 0;    // static - value stays, not destroyed
+    register int r = 5;  // register - stored in CPU register for fast access
+
+    s = s + 1;
+    a = a + 1;
+    r = r + 1;
+
+    printf("Inside demo() -> auto a = %d, static s = %d, register r = %d, global = %d\n", a, s, r, global);
+}
+
+int main() {
+    extern int global; // extern - tells compiler global is defined outside
+
+    auto int x = 20; // auto in main
+
+    printf("In main() -> auto x = %d, global = %d\n", x, global);
+
+    printf("\nCalling demo() 3 times:\n");
+    demo();
+    demo();
+    demo();
+
+    return 0;
+}
+ 
