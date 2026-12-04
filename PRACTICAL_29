@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Employee {
+    int id;
+    char name[20];
+    float salary[3]; // Array within Structure - salary of 3 months
+};
+
+int main() {
+    // Array of Structure - 5 employees
+    struct Employee e[5];
+    int i, j;
+
+    // Employee 1
+    e[0].id = 101; strcpy(e[0].name, "Rahul");
+    e[0].salary[0] = 30000; e[0].salary[1] = 31000; e[0].salary[2] = 32000;
+
+    // Employee 2
+    e[1].id = 102; strcpy(e[1].name, "Priya");
+    e[1].salary[0] = 28000; e[1].salary[1] = 29000; e[1].salary[2] = 30000;
+
+    // Employee 3
+    e[2].id = 103; strcpy(e[2].name, "Aman");
+    e[2].salary[0] = 35000; e[2].salary[1] = 35000; e[2].salary[2] = 36000;
+
+    // Employee 4
+    e[3].id = 104; strcpy(e[3].name, "Simran");
+    e[3].salary[0] = 25000; e[3].salary[1] = 26000; e[3].salary[2] = 27000;
+
+    // Employee 5
+    e[4].id = 105; strcpy(e[4].name, "Karan");
+    e[4].salary[0] = 40000; e[4].salary[1] = 41000; e[4].salary[2] = 42000;
+
+    printf("Employee Details:\n");
+    for(i = 0; i < 5; i++) {
+        printf("\nID: %d", e[i].id);
+        printf("\nName: %s", e[i].name);
+        printf("\nSalaries: ");
+        for(j = 0; j < 3; j++) {
+            printf("%.0f ", e[i].salary[j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
