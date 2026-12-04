@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+struct Distance {
+    int feet;
+    float inch;
+};
+
+int main() {
+    struct Distance d1, d2, sum;
+
+    d1.feet = 5;
+    d1.inch = 8.5;
+
+    d2.feet = 3;
+    d2.inch = 7.5;
+
+    sum.feet = d1.feet + d2.feet;
+    sum.inch = d1.inch + d2.inch;
+
+    // Convert inch to feet if inch >= 12
+    if(sum.inch >= 12) {
+        sum.inch = sum.inch - 12;
+        sum.feet = sum.feet + 1;
+    }
+
+    printf("First Distance: %d feet %.1f inch", d1.feet, d1.inch);
+    printf("\nSecond Distance: %d feet %.1f inch", d2.feet, d2.inch);
+    printf("\nSum of Distances: %d feet %.1f inch", sum.feet, sum.inch);
+
+    return 0;
+}
